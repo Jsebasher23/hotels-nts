@@ -1,9 +1,11 @@
+using Hotels.Application;
 using Hotels.Infrastructure;
 using Hotels.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 
 // Add services to the container.
