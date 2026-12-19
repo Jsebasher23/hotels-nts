@@ -1,8 +1,9 @@
 ﻿using Hotels.Application.DTOs;
 using Hotels.Application.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
-namespace Hotels.Api;
+namespace Hotels.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
@@ -31,6 +32,7 @@ public class HotelsController(IHotelService hotelService) : ControllerBase
     }
 
     [HttpPost]
+    [Authorize(Roles = "Admin")]
     [ProducesResponseType<HotelDto>(StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<HotelDto>> Create(CreateHotelRequest request, CancellationToken cancellationToken)
@@ -40,6 +42,7 @@ public class HotelsController(IHotelService hotelService) : ControllerBase
     }
 
     [HttpPut("{id}")]
+    [Authorize(Roles = "Admin")]
     [ProducesResponseType<HotelDto>(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -50,6 +53,7 @@ public class HotelsController(IHotelService hotelService) : ControllerBase
     }
 
     [HttpDelete("{id}")]
+    [Authorize(Roles = "Admin")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken)

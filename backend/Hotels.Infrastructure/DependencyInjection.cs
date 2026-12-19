@@ -1,4 +1,5 @@
 ﻿using Hotels.Application.Interfaces;
+using Hotels.Infrastructure.Auth;
 using Hotels.Infrastructure.Persistence;
 using Hotels.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -24,6 +25,8 @@ public static class DependencyInjection
         });
 
         services.AddScoped<IHotelRepository, HotelRepository>();
+        services.Configure<JwtSettings>(configuration.GetSection(JwtSettings.SectionName));
+        services.Configure<AdminCredentials>(configuration.GetSection(AdminCredentials.SectionName));
 
         return services;
     }
