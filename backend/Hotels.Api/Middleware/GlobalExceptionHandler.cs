@@ -7,7 +7,7 @@ public class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logger, IHos
 {
     public async ValueTask<bool> TryHandleAsync(HttpContext httpContext, Exception exception, CancellationToken cancellationToken)
     {
-        logger.LogError(exception, "Unhandle exception processing {Method} {Path}.", httpContext.Request.Method, httpContext.Request.Path);
+        logger.LogError(exception, "Unhandled exception processing {Method} {Path}.", httpContext.Request.Method, httpContext.Request.Path);
         var responseDetails = new ProblemDetails
         {
             Status = StatusCodes.Status500InternalServerError,

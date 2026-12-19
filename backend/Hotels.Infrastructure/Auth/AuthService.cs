@@ -16,7 +16,7 @@ public class AuthService(IOptions<JwtSettings> jwtOptions, IOptions<AdminCredent
 
     public LoginResponse? Login(LoginRequest request)
     {
-        if (!isvalidadmin(request))
+        if (!IsValidAdmin(request))
         {
             return null;
         }
@@ -41,7 +41,7 @@ public class AuthService(IOptions<JwtSettings> jwtOptions, IOptions<AdminCredent
         return new LoginResponse(token, expiresAt);
     }
 
-    private bool isvalidadmin(LoginRequest request)
+    private bool IsValidAdmin(LoginRequest request)
     {
         var userOk = CryptographicOperations.FixedTimeEquals(
             Encoding.UTF8.GetBytes(request.Username),

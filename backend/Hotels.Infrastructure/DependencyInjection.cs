@@ -27,6 +27,7 @@ public static class DependencyInjection
         services.AddScoped<IHotelRepository, HotelRepository>();
         services.Configure<JwtSettings>(configuration.GetSection(JwtSettings.SectionName));
         services.Configure<AdminCredentials>(configuration.GetSection(AdminCredentials.SectionName));
+        services.AddScoped<IAuthService, AuthService>();
 
         return services;
     }
