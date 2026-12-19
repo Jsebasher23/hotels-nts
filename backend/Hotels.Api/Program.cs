@@ -1,3 +1,4 @@
+using Hotels.Api.Middleware;
 using Hotels.Application;
 using Hotels.Infrastructure;
 using Hotels.Infrastructure.Persistence;
@@ -11,13 +12,16 @@ builder.Services.AddInfrastructure(builder.Configuration);
 
 // Add services to the container.
 
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddProblemDetails();
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
+app.UseExceptionHandler();
 
-if(app.Environment.IsDevelopment())
+if (app.Environment.IsDevelopment())
 {
     using var scope = app.Services.CreateScope();
     var db = scope.ServiceProvider.GetRequiredService<HotelsDbContext>();
