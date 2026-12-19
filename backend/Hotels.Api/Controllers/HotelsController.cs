@@ -2,6 +2,7 @@
 using Hotels.Application.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
+using System.ComponentModel.DataAnnotations;
 
 namespace Hotels.Api.Controllers;
 
@@ -11,13 +12,13 @@ public class HotelsController(IHotelService hotelService) : ControllerBase
 {
     [HttpGet]
     [ProducesResponseType<IReadOnlyList<HotelDto>>(StatusCodes.Status200OK)]
-    public async Task<ActionResult<IReadOnlyList<HotelDto>>> GetAll([FromQuery] string? name, [FromQuery] int? rating, CancellationToken cancellationToken)
+    public async Task<ActionResult<IReadOnlyList<HotelDto>>> GetAll([FromQuery] string? name, [FromQuery, Range(1, 5)] int? rating, CancellationToken cancellationToken)
     {
         var hotels = await hotelService.GetAllAsync(name, rating, cancellationToken);
         return Ok(hotels);
     }
 
-    [HttpGet("{id}")]
+    [HttpGet("{id:int}")]
     [ProducesResponseType<HotelDto>(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<HotelDto>> GetById(int id, CancellationToken cancellationToken)
@@ -41,9 +42,9 @@ public class HotelsController(IHotelService hotelService) : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id = hotel.Id }, hotel);
     }
 
-    [HttpPut("{id}")]
+    [HttpPut("{id:int}")]
     [Authorize(Roles = "Admin")]
-    [ProducesResponseType<HotelDto>(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<HotelDto>> Update(int id, UpdateHotelRequest request, CancellationToken cancellationToken)
@@ -52,7 +53,7 @@ public class HotelsController(IHotelService hotelService) : ControllerBase
         return hotelUpdate ? NoContent() : NotFound();
     }
 
-    [HttpDelete("{id}")]
+    [HttpDelete("{id:int}")]
     [Authorize(Roles = "Admin")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
